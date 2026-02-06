@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para RonRoon</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            background-color: #007bff; /* Azul */
+            color: white;
+            font-family: 'Roboto', sans-serif;
+            font-weight: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        h1, h2 {
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background-color: white;
+            color: #007bff;
+            border: none;
+            padding: 10px 20px;
+            margin: 10px;
+            border-radius: 4px;
+            font-family: 'Roboto', sans-serif;
+            font-weight: 300;
+            cursor: pointer;
+            box-shadow: 0px 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.2s, font-size 0.2s; /* Suaviza el crecimiento */
+            position: relative;
+            z-index: 10;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Clase para los botones que escapan */
+        .evasive {
+            position: absolute !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="step1">
+        <h1>Holiii RonRoon</h1>
+        <h1>oyeeee</h1> 
+        <button onclick="showStep('step2')">Holiiiii emilindademividaydemicorazon, dime, dime</button>
+    </div>
+
+    <div id="step2" class="hidden">
+        <h2>¿Me per🍩🍩?</h2>
+        <button id="btn-no" class="evasive" onmouseover="moveAndGrow(this, 'btn-si-1')">no .-.</button>
+        <button id="btn-si-1" onclick="showStep('step3')">Siiiiiiiemiii, claro, tequierooo</button>
+    </div>
+
+    <div id="step3" class="hidden">
+        <button onclick="showStep('step4')" style="background:none; color:white; box-shadow:none; font-size: 24px;">grashasss, pero oye...</button>
+    </div>
+
+    <div id="step4" class="hidden">
+        <h2>me quieres?</h2>
+        <button onclick="showStep('step5')">esteee, si?</button>
+        <button onclick="showStep('step6')">sisi, pero yayaya, me tengo que ir</button>
+        <button onclick="alert('Esa opción no existe en mi sistema :(')">no,teodio y quieroquetepiseunperro</button>
+    </div>
+
+    <div id="step5" class="hidden">
+        <h2>pero responde bieen</h2>
+        <button onclick="showStep('step4')">Aceptar</button>
+    </div>
+
+    <div id="step6" class="hidden">
+        <h1>pero me quieres mucho o poquito?</h1>
+        <button id="btn-mucho" onclick="showStep('step7')">mucho, mucho</button>
+        <button id="btn-basta" class="evasive" onmouseover="moveAndGrow(this, 'btn-mucho')">bastaaa, yayaa</button>
+    </div>
+
+    <div id="step7" class="hidden">
+        <h2>yo se que muchoooo, pero, ¿De aqui a dondeee?</h2>
+        <button onclick="showStep('step8')">de aqui al infinitooo</button>
+        <button onclick="finalStep()">al infinito y mas mas mas alla, con todo mi corazon</button>
+    </div>
+
+    <div id="step8" class="hidden">
+        <h2>aaayy, pero entonces, no me quieres muchoooo :(((</h2>
+        <button onclick="finalStep()">siissii, si te quiero micorazondemelon, mucho mucho mucho</button>
+        <button onclick="showStep('step9')">bastaaa, sueltameeeeee</button>
+    </div>
+
+    <div id="step9" class="hidden">
+        <h2>ok,entiendo,meodiasyquieresqmemuera 💔💔</h2>
+    </div>
+
+    <div id="step-final" class="hidden">
+        <h3>ya rugistes lion</h3>
+        <h1>Roncito lindo, te quieromuchisiisimo, muaaachkk, echale ganas 💕</h1>
+        <p>(ya vuelve a quererme, andaleeee)</p>
+    </div>
+
+    <script>
+        let growthFactor = 1;
+
+        function showStep(stepId) {
+            document.querySelectorAll('div').forEach(div => div.classList.add('hidden'));
+            document.getElementById(stepId).classList.remove('hidden');
+            // Resetear el tamaño cuando cambiamos de sección si quieres, 
+            // o dejar que siga creciendo para mayor drama.
+        }
+
+        function moveAndGrow(btnEvasive, btnToGrowId) {
+            // 1. Mover el botón que escapa
+            const x = Math.random() * (window.innerWidth - btnEvasive.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btnEvasive.offsetHeight);
+            btnEvasive.style.left = x + "px";
+            btnEvasive.style.top = y + "px";
+
+            // 2. Hacer crecer el otro botón
+            const growBtn = document.getElementById(btnToGrowId);
+            growthFactor += 0.15; // Aumenta 15% cada vez
+            growBtn.style.transform = `scale(${growthFactor})`;
+        }
+
+        function finalStep() {
+            showStep('step-final');
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+        }
+    </script>
+</body>
+</html>
